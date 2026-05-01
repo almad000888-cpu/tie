@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكايف | شاي أصيل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C9A84C;
+      --gold-lt: #E8C97A;
+      --green:   #1B4332;
+      --green-md:#2D6A4F;
+      --cream:   #F9F3E8;
+      --dark:    #0D1F18;
+      --text:    #2C1A0E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(13,31,24,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,.25);
+    }
+
+    .nav-logo {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(201,168,76,.4);
+    }
+
+    .nav-logo span { color: #fff; font-weight: 300; }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: color .3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; right: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width .3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 60% 40%, #1e4d35 0%, var(--dark) 70%);
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: .06;
+      background-image:
+        repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+      background-size: 30px 30px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .6; }
+      50%      { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: 3px;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 4px 40px rgba(0,0,0,.5);
+    }
+
+    .hero-title .accent { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.3rem;
+      color: rgba(255,255,255,.65);
+      margin: 20px 0 44px;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      color: var(--dark);
+      border: none;
+      padding: 16px 48px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .3s, box-shadow .3s;
+      box-shadow: 0 8px 30px rgba(201,168,76,.35);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(201,168,76,.5);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.4);
+      font-size: .8rem;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(201,168,76,.6), transparent);
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      text-align: center;
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: #7a6555;
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto 70px;
+      line-height: 1.8;
+    }
+
+    /* ─── ABOUT STRIP ─── */
+    .about {
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 0;
+      padding: 0;
+    }
+
+    .about-item {
+      padding: 60px 40px;
+      text-align: center;
+      border-left: 1px solid rgba(255,255,255,.1);
+      transition: background .3s;
+    }
+
+    .about-item:last-child { border-left: none; }
+    .about-item:hover { background: var(--green-md); }
+
+    .about-icon {
+      font-size: 2.8rem;
+      margin-bottom: 18px;
+    }
+
+    .about-item h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .about-item p {
+      font-size: .95rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.7;
+    }
+
+    /* ─── MENU ─── */
+    .menu { background: var(--cream); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 36px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,.07);
+      transition: transform .35s, box-shadow .35s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.14);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* placeholder gradients instead of real images */
+    .card-visual {
+      width: 100%;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-visual.indian  { background: linear-gradient(135deg,#7B3F00,#C17B3F); }
+    .card-visual.chinese { background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460); }
+    .card-visual.srilankan { background: linear-gradient(135deg,#2d5016,#4a7c2f,#6aab3f); }
+
+    .card-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), transparent 60%);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+
+    .card-body { padding: 30px 28px 36px; }
+
+    .card-origin {
+      font-size: .8rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .card-name {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .card-desc {
+      font-size: .95rem;
+      color: #7a6555;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .card-price span {
+      font-size: .9rem;
+      font-weight: 400;
+      color: #aaa;
+      margin-right: 4px;
+    }
+
+    .btn-order {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .3s, transform .2s;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .btn-order:hover {
+      background: var(--green-md);
+      transform: scale(1.04);
+    }
+
+    /* tags row */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: rgba(27,67,50,.08);
+      color: var(--green);
+      font-size: .78rem;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    /* ─── EXPERIENCE / DIVIDER ─── */
+    .experience {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 100px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience::before {
+      content: '☕';
+      position: absolute;
+      font-size: 28rem;
+      opacity: .03;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      line-height: 1;
+    }
+
+    .experience h2 {
+      font-size: clamp(2rem,5vw,3.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .experience p {
+      color: rgba(255,255,255,.65);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 44px;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,.2);
+      text-align: center;
+      padding: 40px 20px;
+      color: rgba(255,255,255,.35);
+      font-size: .9rem;
+    }
+
+    footer .footer-logo {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--green);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,.3);
+      transition: transform .4s ease;
+      z-index: 999;
+      border: 1px solid var(--gold);
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      .about { grid-template-columns: 1fr; }
+      .about-item { border-left: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">الكايف<span> ☕</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">قائمة الشاي</a></li>
+    <li><a href="#experience">تجربتنا</a></li>
+    <li><a href="#footer">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">☕ أصالة الشاي العالمي</div>
+    <h1 class="hero-title">
+      <span class="accent">الكايف</span>
+    </h1>
+    <p class="hero-sub">
+      من قلب الجزيرة العربية · نقدّم لك أجود أنواع الشاي العالمي
+    </p>
+    <a href="#menu" class="btn-primary">اكتشف قائمتنا</a>
+  </div>
+  <div class="scroll-hint">تمرير للأسفل</div>
+</section>
+
+<!-- ─── ABOUT STRIP ─── -->
+<div class="about">
+  <div class="about-item">
+    <div class="about-icon">🌿</div>
+    <h3>أوراق طازجة</h3>
+    <p>نختار أجود الأوراق من مزارع معتمدة بشهادات جودة عالمية</p>
+  </div>
+  <div class="about-item">
+    <div class="about-icon">🫗</div>
+    <h3>تحضير يدوي</h3>
+    <p>يُحضَّر كل كوب بعناية فائقة على يد خبراء الشاي المحترفين</p>
+  </div>
+  <div class="about-item">
+    <div class="about-icon">🏅</div>
+    <h3>ضمان الجودة</h3>
+    <p>معايير صارمة للنقاء والطعم ترسّخ تجربة لا تُنسى</p>
+  </div>
+</div>
+
+<!-- ─── MENU ─── -->
+<section id="menu" class="menu">
+  <p class="section-label">✦ قائمتنا ✦</p>
+  <h2 class="section-title">أرقى أصناف الشاي</h2>
+  <p class="section-desc">
+    ثلاثة أصناف نفيسة من أشهر بقاع العالم، تُقدَّم بأسلوب سعودي أصيل يجمع بين الضيافة والأناقة.
+  </p>
+
+  <div class="menu-grid">
+
+    <!-- INDIAN TEA -->
+    <div class="card">
+      <div class="card-visual indian">🍵</div>
+      <div class="card-tag">الأكثر طلباً</div>
+      <div class="card-body">
+        <p class="card-origin">الهند · آسام ودارجيلينج</p>
+        <h3 class="card-name">الشاي الهندي</h3>
+        <p class="card-desc">
+          شاي هندي فاخر ذو لون عنبري غامق وعطر يأسر الحواس. يُمزج مع الهيل والزنجبيل والقرفة ليمنحك دفئاً حقيقياً في كل رشفة.
+        </p>
+        <div class="card-tags">
+          <span class="tag">🌶️ منشّط</span>
+          <span class="tag">🫚 بالحليب</span>
+          <span class="tag">🍃 آسام</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price"><span>ريال</span>15</div>
+          <button class="btn-order" onclick="order('الشاي الهندي')">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHINESE TEA -->
+    <div class="card">
+      <div class="card-visual chinese">🍃</div>
+      <div class="card-tag">للخبراء</div>
+      <div class="card-body">
+        <p class="card-origin">الصين · يونان وفوجيان</p>
+        <h3 class="card-name">الشاي الصيني</h3>
+        <p class="card-desc">
+          شاي أولونج وبوير نادر، يجمع بين العمق والرقّة في آنٍ واحد. طعم يتطور مع كل تخمير مع عبق يذكّرك بالغابات الخضراء.
+        </p>
+        <div class="card-tags">
+          <span class="tag">🧘 مهدئ</span>
+          <span class="tag">🫖 سادة</span>
+          <span class="tag">🍵 أولونج</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price"><span>ريال</span>22</div>
+          <button class="btn-order" onclick="order('الشاي الصيني')">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SRI LANKAN TEA -->
+    <div class="card">
+      <div class="card-visual srilankan">☕</div>
+      <div class="card-tag">نقاء طبيعي</div>
+      <div class="card-body">
+        <p class="card-origin">سريلانكا · نوارا إيليا</p>
+        <h3 class="card-name">الشاي السيلاني</h3>
+        <p class="card-desc">
+          الشاي الأسود السيلاني الشهير بـ"سيلون"، ينمو على ارتفاع 2000 متر فوق مستوى البحر. طعم نظيف ومنعش يبقى على لسانك.
+        </p>
+        <div class="card-tags">
+          <span class="tag">💚 صحي</span>
+          <span class="tag">🍋 بالليمون</span>
+          <span class="tag">🏔️ جبلي</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price"><span>ريال</span>18</div>
+          <button class="btn-order" onclick="order('الشاي السيلاني')">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience" class="experience">
+  <h2>تجربة الكايف لا تُنسى</h2>
+  <p>
+    في كل كوب قصة، وفي كل رشفة لحظة راحة وطمأنينة.
+    نحن لا نبيع الشاي فقط — نصنع لك ذكريات دافئة تعود إليها.
+  </p>
+  <a href="#menu" class="btn-primary">ابدأ تجربتك</a>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer id="footer">
+  <span class="footer-logo">الكايف ☕</span>
+  <p>المملكة العربية السعودية · متاح في جميع أنحاء المملكة</p>
+  <p style="margin-top:10px; color:rgba(255,255,255,.2); font-size:.8rem;">
+    © 2026 الكايف · جميع الحقوق محفوظة
+  </p>
+</footer>
+
+<!-- ─── TOAST ─── -->
+<div id="toast"></div>
+
+<script>
+  function order(name) {
+    const toast = document.getElementById('toast');
+    toast.textContent = `✅ تمت إضافة "${name}" إلى طلبك!`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  // Intersection observer fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .about-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
